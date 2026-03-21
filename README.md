@@ -36,6 +36,7 @@ This repo was built as an end-to-end harness evaluation using:
 - Product research: `docs/product-specs/choice-compass-research.md`
 - Product backlog: `docs/product-specs/choice-compass-backlog.md`
 - Implementation plan: `plans/choice-compass-mvp.md`
+- Design gate: `docs/ops/design-gate.md`
 - PR workflow: `docs/ops/pr-workflow.md`
 - Secrets and env contract: `docs/ops/secrets.md`
 - Vendor auth checks: `docs/ops/vendor-auth.md`
