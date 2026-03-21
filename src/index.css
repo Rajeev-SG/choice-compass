@@ -76,6 +76,8 @@ button {
 
 .hero {
   display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(18rem, 0.7fr);
+  align-items: end;
   gap: 1.5rem;
   padding: 2.2rem;
   border: 1px solid var(--line);
@@ -98,9 +100,9 @@ button {
 }
 
 .hero h1 {
-  font-size: clamp(2.7rem, 6vw, 5.4rem);
-  line-height: 0.96;
-  max-width: 12ch;
+  font-size: clamp(2.5rem, 5vw, 4.6rem);
+  line-height: 0.94;
+  max-width: 9ch;
 }
 
 .eyebrow {
@@ -122,13 +124,20 @@ button {
   justify-items: start;
 }
 
+.hero-copy-block {
+  display: grid;
+  gap: 1rem;
+}
+
 .hero-copy p,
 .winner-summary,
 .panel-heading p,
 .matrix-caption,
 .field-block span,
 .criterion-editor span,
-.ranking-score span {
+.ranking-score span,
+.winner-caption,
+.playbook-note {
   margin: 0;
   color: var(--muted);
 }
@@ -152,11 +161,41 @@ button {
   background: color-mix(in oklab, var(--paper) 80%, white);
 }
 
+.hero-playbook {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.1rem 1.15rem;
+  border-top: 2px solid var(--accent);
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.playbook-label {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.playbook-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.playbook-list li {
+  color: var(--ink);
+  line-height: 1.4;
+}
+
 .workspace-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.92fr);
   gap: 1.5rem;
   margin-top: 1.5rem;
+  align-items: start;
 }
 
 .control-column,
@@ -164,6 +203,18 @@ button {
 .matrix-panel {
   display: grid;
   gap: 1rem;
+}
+
+.mobile-result {
+  display: none;
+}
+
+.control-column {
+  order: 1;
+}
+
+.result-column {
+  order: 2;
 }
 
 .panel,
@@ -184,6 +235,11 @@ button {
     color-mix(in oklab, var(--paper) 94%, white);
 }
 
+.sticky-panel {
+  position: sticky;
+  top: 1rem;
+}
+
 .winner-head,
 .panel-heading,
 .action-row,
@@ -195,6 +251,15 @@ button {
   gap: 1rem;
 }
 
+.winner-toolbar,
+.winner-headline,
+.winner-meta,
+.mobile-option-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
 .winner-kicker {
   margin: 0;
   text-transform: uppercase;
@@ -202,6 +267,10 @@ button {
   font-size: 0.72rem;
   font-weight: 800;
   color: var(--accent);
+}
+
+.winner-caption {
+  margin-top: 0.25rem;
 }
 
 .winner-score {
@@ -226,6 +295,45 @@ button {
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 0.98;
   max-width: 10ch;
+}
+
+.winner-copy {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.confidence-chip {
+  width: fit-content;
+  padding: 0.35rem 0.6rem;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid color-mix(in oklab, var(--accent) 26%, var(--line));
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.winner-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.metric-card {
+  padding: 0.9rem 1rem;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid color-mix(in oklab, var(--accent) 18%, var(--line));
+}
+
+.metric-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-bottom: 0.35rem;
+}
+
+.metric-card strong {
+  display: block;
+  font-size: 1rem;
 }
 
 .contribution-grid {
@@ -256,6 +364,10 @@ button {
 .title-input {
   font-size: 1.1rem;
   font-weight: 700;
+}
+
+.intro-panel {
+  gap: 1rem;
 }
 
 .text-input {
@@ -342,8 +454,12 @@ button {
 }
 
 .icon-button {
-  width: 2.7rem;
-  height: 2.7rem;
+  width: 2.8rem;
+  height: 2.8rem;
+}
+
+.compact-button {
+  padding-inline: 0.85rem;
 }
 
 .action-row {
@@ -421,11 +537,12 @@ button {
 .score-rail {
   display: flex;
   gap: 0.45rem;
+  flex-wrap: wrap;
 }
 
 .score-chip {
-  width: 2.2rem;
-  height: 2.2rem;
+  width: 2.8rem;
+  height: 2.8rem;
   padding: 0;
 }
 
@@ -434,6 +551,40 @@ button {
   background: color-mix(in oklab, var(--accent-soft) 56%, white);
   color: var(--accent);
   font-weight: 800;
+}
+
+.desktop-matrix {
+  display: block;
+}
+
+.mobile-matrix {
+  display: none;
+}
+
+.mobile-criterion-card {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.mobile-option-row {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.mobile-score-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.mobile-option-head span {
+  font-weight: 700;
+}
+
+.mobile-option-head strong {
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
 .panel-heading.compact {
@@ -481,12 +632,25 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .result-column {
+    order: 1;
+  }
+
+  .control-column {
+    order: 2;
+  }
+
   .hero {
+    grid-template-columns: 1fr;
     padding: 1.4rem;
   }
 
   .hero h1 {
-    max-width: 14ch;
+    max-width: 10ch;
+  }
+
+  .sticky-panel {
+    position: static;
   }
 }
 
@@ -504,16 +668,46 @@ button {
     padding: 1rem;
   }
 
+  .hero {
+    gap: 1rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.1rem, 10vw, 3rem);
+    max-width: 8ch;
+  }
+
+  .hero-copy-block,
+  .hero-playbook,
+  .winner-copy,
+  .ranking-list,
+  .stack-list,
+  .mobile-score-stack {
+    gap: 0.75rem;
+  }
+
+  .playbook-list {
+    gap: 0.4rem;
+  }
+
   .hero-status,
   .action-row,
-  .contribution-grid {
+  .contribution-grid,
+  .winner-meta {
     display: grid;
+  }
+
+  .hero-status {
+    gap: 0.45rem;
   }
 
   .winner-head,
   .panel-heading,
   .line-editor,
-  .ranking-item {
+  .ranking-item,
+  .winner-toolbar,
+  .winner-headline,
+  .mobile-option-head {
     grid-template-columns: 1fr;
     display: grid;
   }
@@ -523,7 +717,26 @@ button {
     text-align: left;
   }
 
-  .score-rail {
-    flex-wrap: wrap;
+  .metric-card,
+  .contribution-pill,
+  .ranking-item {
+    padding: 0.8rem;
+  }
+
+  .desktop-matrix {
+    display: none;
+  }
+
+  .mobile-matrix {
+    display: grid;
+  }
+
+  .desktop-result {
+    display: none;
+  }
+
+  .mobile-result {
+    display: grid;
+    margin-top: 1rem;
   }
 }

@@ -11,6 +11,7 @@ This repo was built as an end-to-end harness evaluation using:
 - Audience: people comparing a handful of practical options such as tools, purchases, plans, or workflows
 - Core journey: add options, weight criteria, score the matrix, review the winner, and copy a summary
 - Deploy model: static frontend on Vercel with no backend and no required secrets
+- Live URL: `https://choice-compass-pi.vercel.app/`
 
 ## Stack
 
@@ -35,6 +36,7 @@ This repo was built as an end-to-end harness evaluation using:
 - Product research: `docs/product-specs/choice-compass-research.md`
 - Product backlog: `docs/product-specs/choice-compass-backlog.md`
 - Implementation plan: `plans/choice-compass-mvp.md`
+- PR workflow: `docs/ops/pr-workflow.md`
 - Secrets and env contract: `docs/ops/secrets.md`
 - Vendor auth checks: `docs/ops/vendor-auth.md`
 - Ship loop: `docs/ops/ship-loop.md`
@@ -47,4 +49,11 @@ This repo was built as an end-to-end harness evaluation using:
 
 ## Current status
 
-The repo has a real PRD, research pack, plan, GitHub issues, paired Linear issues, implemented MVP, and a Vercel-linked deploy path.
+The repo has a real PRD, research pack, plan, paired GitHub and Linear tickets, an implemented MVP, a live Vercel deployment, and browser-backed proof for both acceptance and visual QA.
+
+The repo now expects:
+
+- one shared Linear project for all Choice Compass work
+- one PR per execution issue
+- detailed commit messages with `Why`, `What`, and `Validation`
+- browser-backed proof before a user-facing issue is marked done
