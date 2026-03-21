@@ -26,8 +26,11 @@
 ## Preview verification
 
 - Primary path: Vercel preview deployment created from the branch push
+- If the generated preview URL or team alias is protected, create a public verification deploy with:
+  - `vercel deploy --yes --public --scope rajeevgills-projects --no-wait`
 - Health check: `vercel inspect <deployment-url> --scope rajeevgills-projects`
 - User check: compare options, adjust weights or scores, confirm the winner updates, and copy the decision summary
+- During this evaluation, the public alias that worked for browser proof was `https://choice-compass-pi.vercel.app/`
 
 ## Monitoring expectations
 
