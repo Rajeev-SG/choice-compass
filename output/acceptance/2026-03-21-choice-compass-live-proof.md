@@ -23,22 +23,23 @@ Verify the live deployed app on `https://choice-compass-pi.vercel.app/` by exerc
 ## Observed behavior
 
 - Live alias `https://choice-compass-pi.vercel.app/` returned HTTP `200`
+- Production deployment `dpl_BfdRQfGbzrkfoXfX6aoEV2xNNd4p` was `Ready`
 - Initial winner on live deploy: `Hybrid setup`
-- After updating the score, winner changed to `Paper notebook`
+- After updating `Paper notebook` to `5` for `Decision clarity`, winner changed to `Paper notebook`
 - Copy action flash message: `Decision summary copied`
-- Playwright console capture reported `0` errors and `0` warnings
-- Mobile screenshot shows the full flow in a single-column layout with the recommendation and ranking still visible
+- Browser console reported `0` errors and `0` warnings during the live proof
+- Mobile layout now follows the product journey in order: setup, shortlist, weighting, scoring, then recommendation and ranking
+- Desktop layout keeps the recommendation visible alongside the setup and scoring workspace
 
 ## Evidence
 
-- Desktop before interaction: `output/playwright/deploy-desktop-before.png`
-- Desktop after score change and copy action: `output/playwright/deploy-desktop-after.png`
-- Mobile viewport capture: `output/playwright/deploy-mobile.png`
-- Console capture: `.playwright-cli/console-2026-03-21T14-47-22-670Z.log`
+- Desktop live capture: `output/playwright/deploy-desktop-2026-03-21.png`
+- Mobile live capture: `output/playwright/deploy-mobile-2026-03-21.png`
+- Console evidence: Playwright browser console readout showed `0` errors and `0` warnings during the live run
 - Deployment inspection:
-  - public preview URL: `https://choice-compass-1rcaa1oum-rajeevgills-projects.vercel.app`
+  - production deployment URL: `https://choice-compass-odrdyjhb0-rajeevgills-projects.vercel.app`
   - public live alias: `https://choice-compass-pi.vercel.app/`
-  - deployment id: `dpl_5nNAQMvT6KbEXTmA8Hp6k95Ejo9Y`
+  - deployment id: `dpl_BfdRQfGbzrkfoXfX6aoEV2xNNd4p`
 
 ## Pass or fail
 

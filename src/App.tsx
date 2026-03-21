@@ -83,6 +83,11 @@ export default function App() {
   )
   const winner = analysis.rankedOptions[0]
   const lead = winnerLead(analysis)
+  const runnerUp = analysis.rankedOptions[1]
+  const topContributions = winner?.contributions.slice(0, 3) ?? []
+  const scoringCells = decision.options.length * decision.criteria.length
+  const confidenceLabel =
+    lead >= 8 ? 'Clear lead' : lead >= 4 ? 'Narrow lead' : 'Tight call'
 
   useEffect(() => {
     try {
@@ -250,6 +255,92 @@ export default function App() {
     setFlashMessage('Started a blank comparison')
   }
 
+  const resultPanels = (
+    <>
+      <article className="winner-panel sticky-panel">
+        <div className="winner-toolbar">
+          <div>
+            <p className="winner-kicker">Live recommendation</p>
+            <p className="winner-caption">
+              The verdict updates the moment you change a weight or score.
+            </p>
+          </div>
+          <button className="secondary-button compact-button" onClick={copySummary}>
+            Copy summary
+          </button>
+        </div>
+
+        <div className="winner-headline">
+          <div className="winner-copy">
+            <span className="confidence-chip">{confidenceLabel}</span>
+            <h2>{winner?.optionName ?? 'Add options to compare'}</h2>
+            <p className="winner-summary">
+              {winner
+                ? `It leads because ${winner.contributions
+                    .slice(0, 2)
+                    .map((item) => item.criterionName.toLowerCase())
+                    .join(' and ')} are carrying the most weight right now.`
+                : 'Add options and criteria to generate a recommendation.'}
+            </p>
+          </div>
+
+          <div className="winner-score">
+            <strong>{winner?.normalized ?? 0}%</strong>
+            <span>{`Lead: ${lead} weighted points`}</span>
+          </div>
+        </div>
+
+        <div className="winner-meta">
+          <div className="metric-card">
+            <span>Runner-up</span>
+            <strong>{runnerUp?.optionName ?? 'Waiting for a shortlist'}</strong>
+          </div>
+          <div className="metric-card">
+            <span>Comparisons live</span>
+            <strong>{scoringCells}</strong>
+          </div>
+        </div>
+
+        <div className="contribution-grid">
+          {topContributions.map((contribution) => (
+            <div className="contribution-pill" key={contribution.criterionId}>
+              <span>{contribution.criterionName}</span>
+              <strong>{`${contribution.weightedScore} pts`}</strong>
+            </div>
+          ))}
+        </div>
+      </article>
+
+      <article className="ranking-panel">
+        <div className="panel-heading compact">
+          <div>
+            <p className="eyebrow subtle">Rank order</p>
+            <h2>See the trade-off, not just the winner.</h2>
+            <p>Use this to spot whether the top pick is obvious or a close call.</p>
+          </div>
+        </div>
+
+        <div className="ranking-list">
+          {analysis.rankedOptions.map((option, index) => (
+            <div
+              className={`ranking-item ${index === 0 ? 'ranking-item-active' : ''}`}
+              key={option.optionId}
+            >
+              <div>
+                <span className="ranking-position">{`0${index + 1}`}</span>
+                <h3>{option.optionName}</h3>
+              </div>
+              <div className="ranking-score">
+                <strong>{`${option.normalized}%`}</strong>
+                <span>{`${option.total} pts`}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </article>
+    </>
+  )
+
   return (
     <div className="page-shell">
       <div className="page-aura page-aura-left" />
@@ -257,47 +348,81 @@ export default function App() {
 
       <main className="app-shell">
         <section className="hero fade-up">
-          <div>
+          <div className="hero-copy-block">
             <p className="eyebrow">Choice Compass</p>
             <h1>Turn a fuzzy trade-off into a recommendation you can trust.</h1>
-          </div>
-
-          <div className="hero-copy">
             <p>
               Compare a few real options, weight what matters, and get an instant
               ranking without opening a spreadsheet.
             </p>
-
             <div className="hero-status">
               <span>{decision.options.length} options live</span>
               <span>{decision.criteria.length} criteria weighted</span>
               <span>{flashMessage}</span>
             </div>
           </div>
+
+          <div className="hero-playbook">
+            <p className="playbook-label">How to use it</p>
+            <ol className="playbook-list">
+              <li>Name the decision and trim the shortlist.</li>
+              <li>Weight the criteria that really matter.</li>
+              <li>Tap scores and watch the verdict change instantly.</li>
+            </ol>
+            <p className="playbook-note">
+              Start with the sample decision, then tune it until the winner feels
+              earned rather than accidental.
+            </p>
+          </div>
         </section>
 
         <section className="workspace-grid">
+          <section
+            className="result-column desktop-result fade-up"
+            style={{ animationDelay: '180ms' }}
+          >
+            {resultPanels}
+          </section>
+
           <aside className="control-column fade-up" style={{ animationDelay: '90ms' }}>
-            <div className="section-label">Setup</div>
+            <section className="panel intro-panel">
+              <div className="section-label">Step 1</div>
+              <div className="panel-heading compact">
+                <div>
+                  <h2>Frame the decision</h2>
+                  <p>Keep the title crisp so the verdict stays honest.</p>
+                </div>
+              </div>
 
-            <label className="field-block">
-              <span>Decision title</span>
-              <input
-                className="text-input title-input"
-                value={decision.title}
-                onChange={(event) =>
-                  setDecision((current) => ({
-                    ...current,
-                    title: event.target.value,
-                  }))
-                }
-              />
-            </label>
+              <label className="field-block">
+                <span>Decision title</span>
+                <input
+                  className="text-input title-input"
+                  value={decision.title}
+                  onChange={(event) =>
+                    setDecision((current) => ({
+                      ...current,
+                      title: event.target.value,
+                    }))
+                  }
+                />
+              </label>
 
-            <section className="panel">
+              <div className="action-row">
+                <button className="secondary-button" onClick={loadSample}>
+                  Load sample
+                </button>
+                <button className="ghost-button" onClick={clearDecision}>
+                  Blank slate
+                </button>
+              </div>
+            </section>
+
+            <section className="panel panel-step">
               <div className="panel-heading">
                 <div>
-                  <h2>Options</h2>
+                  <div className="section-label">Step 2</div>
+                  <h2>Shape the shortlist</h2>
                   <p>Keep it small. A short shortlist produces sharper rankings.</p>
                 </div>
                 <button
@@ -335,11 +460,12 @@ export default function App() {
               </div>
             </section>
 
-            <section className="panel">
+            <section className="panel panel-step">
               <div className="panel-heading">
                 <div>
-                  <h2>Criteria</h2>
-                  <p>Weights steer the verdict. Higher means the factor matters more.</p>
+                  <div className="section-label">Step 3</div>
+                  <h2>Weight what matters</h2>
+                  <p>Higher weights tell the app which trade-offs should dominate.</p>
                 </div>
                 <button
                   className="ghost-button"
@@ -392,101 +518,20 @@ export default function App() {
                 ))}
               </div>
             </section>
-
-            <section className="panel quick-actions">
-              <div className="panel-heading">
-                <div>
-                  <h2>Actions</h2>
-                  <p>Reuse the workspace without losing the small-product pace.</p>
-                </div>
-              </div>
-
-              <div className="action-row">
-                <button className="primary-button" onClick={copySummary}>
-                  Copy summary
-                </button>
-                <button className="secondary-button" onClick={loadSample}>
-                  Load sample
-                </button>
-                <button className="secondary-button" onClick={clearDecision}>
-                  Blank slate
-                </button>
-              </div>
-            </section>
           </aside>
-
-          <section className="result-column fade-up" style={{ animationDelay: '180ms' }}>
-            <div className="section-label">Recommendation</div>
-
-            <article className="winner-panel">
-              <div className="winner-head">
-                <p className="winner-kicker">Best fit right now</p>
-                <div className="winner-score">
-                  <strong>{winner?.normalized ?? 0}%</strong>
-                  <span>{`Lead: ${lead} weighted points`}</span>
-                </div>
-              </div>
-
-              <h2>{winner?.optionName ?? 'Add options to compare'}</h2>
-
-              <p className="winner-summary">
-                {winner
-                  ? `It wins by staying strongest on ${winner.contributions
-                      .slice(0, 2)
-                      .map((item) => item.criterionName.toLowerCase())
-                      .join(' and ')}.`
-                  : 'Add options and criteria to generate a recommendation.'}
-              </p>
-
-              <div className="contribution-grid">
-                {winner?.contributions.slice(0, 3).map((contribution) => (
-                  <div className="contribution-pill" key={contribution.criterionId}>
-                    <span>{contribution.criterionName}</span>
-                    <strong>{`${contribution.weightedScore} pts`}</strong>
-                  </div>
-                ))}
-              </div>
-            </article>
-
-            <article className="ranking-panel">
-              <div className="panel-heading compact">
-                <div>
-                  <h2>Ranking</h2>
-                  <p>Weighted totals refresh instantly as you score each cell.</p>
-                </div>
-              </div>
-
-              <div className="ranking-list">
-                {analysis.rankedOptions.map((option, index) => (
-                  <div
-                    className={`ranking-item ${index === 0 ? 'ranking-item-active' : ''}`}
-                    key={option.optionId}
-                  >
-                    <div>
-                      <span className="ranking-position">{`0${index + 1}`}</span>
-                      <h3>{option.optionName}</h3>
-                    </div>
-                    <div className="ranking-score">
-                      <strong>{`${option.normalized}%`}</strong>
-                      <span>{`${option.total} pts`}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </article>
-          </section>
         </section>
 
         <section className="matrix-panel fade-up" style={{ animationDelay: '260ms' }}>
           <div className="panel-heading">
             <div>
-              <p className="eyebrow subtle">Scoreboard</p>
-              <h2>Rate each option against each criterion.</h2>
+              <div className="section-label">Step 4</div>
+              <h2>Score each option against each criterion.</h2>
+              <p>Tap fast. Every score updates the verdict instantly.</p>
             </div>
             <p className="matrix-caption">1 is weak, 5 is strong.</p>
           </div>
 
-          <div className="matrix-scroll">
+          <div className="matrix-scroll desktop-matrix">
             <table className="matrix-table">
               <thead>
                 <tr>
@@ -515,6 +560,7 @@ export default function App() {
                               <button
                                 className={`score-chip ${selected ? 'score-chip-active' : ''}`}
                                 key={value}
+                                aria-label={`${option.name} scored ${value} out of 5 for ${criterion.name}`}
                                 onClick={() => updateScore(option.id, criterion.id, value)}
                               >
                                 {value}
@@ -529,6 +575,51 @@ export default function App() {
               </tbody>
             </table>
           </div>
+
+          <div className="mobile-matrix">
+            {decision.criteria.map((criterion) => (
+              <article className="mobile-criterion-card" key={criterion.id}>
+                <div className="criterion-heading">
+                  <span>{criterion.name}</span>
+                  <strong>{`Weight ${criterion.weight}`}</strong>
+                </div>
+
+                <div className="mobile-score-stack">
+                  {decision.options.map((option) => (
+                    <div className="mobile-option-row" key={option.id}>
+                      <div className="mobile-option-head">
+                        <span>{option.name}</span>
+                        <strong>
+                          {decision.scores[scoreKey(option.id, criterion.id)]}/5
+                        </strong>
+                      </div>
+
+                      <div className="score-rail" role="group" aria-label={option.name}>
+                        {[1, 2, 3, 4, 5].map((value) => {
+                          const selected =
+                            decision.scores[scoreKey(option.id, criterion.id)] === value
+                          return (
+                            <button
+                              className={`score-chip ${selected ? 'score-chip-active' : ''}`}
+                              key={value}
+                              aria-label={`${option.name} scored ${value} out of 5 for ${criterion.name}`}
+                              onClick={() => updateScore(option.id, criterion.id, value)}
+                            >
+                              {value}
+                            </button>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="result-column mobile-result fade-up" style={{ animationDelay: '320ms' }}>
+          {resultPanels}
         </section>
       </main>
     </div>
