@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vercel/
+.playwright-cli/
+coverage/
+output/playwright/*.png
+output/playwright/*.jpg
+output/playwright/*.jpeg
+output/playwright/*.webm
+output/playwright/*.zip
+output/playwright/*.trace
+.vercel

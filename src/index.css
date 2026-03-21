@@ -1,0 +1,529 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Manrope', sans-serif;
+  color: oklch(26% 0.03 30);
+  background:
+    radial-gradient(circle at top left, oklch(94% 0.06 45), transparent 32%),
+    radial-gradient(circle at bottom right, oklch(92% 0.04 25), transparent 30%),
+    oklch(97% 0.014 80);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --paper: oklch(98% 0.015 85);
+  --paper-strong: oklch(95% 0.02 80);
+  --ink: oklch(26% 0.03 30);
+  --muted: oklch(48% 0.03 40);
+  --accent: oklch(66% 0.2 38);
+  --accent-soft: oklch(88% 0.05 38);
+  --line: oklch(83% 0.03 62);
+  --shadow: 0 22px 60px color-mix(in oklab, var(--accent) 12%, transparent);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.page-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.page-aura {
+  position: absolute;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 999px;
+  filter: blur(120px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.page-aura-left {
+  top: -10rem;
+  left: -12rem;
+  background: color-mix(in oklab, var(--accent) 32%, transparent);
+}
+
+.page-aura-right {
+  bottom: -12rem;
+  right: -8rem;
+  background: oklch(80% 0.08 70);
+}
+
+.app-shell {
+  width: min(1180px, calc(100vw - 2rem));
+  margin: 0 auto;
+  padding: clamp(1.5rem, 2vw, 2rem) 0 4rem;
+}
+
+.hero {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2.2rem;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(135deg, color-mix(in oklab, var(--paper) 94%, white), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.28)),
+    var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.hero h1,
+.winner-panel h2,
+.panel h2,
+.matrix-panel h2,
+.ranking-item h3 {
+  margin: 0;
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.hero h1 {
+  font-size: clamp(2.7rem, 6vw, 5.4rem);
+  line-height: 0.96;
+  max-width: 12ch;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.eyebrow.subtle {
+  color: var(--muted);
+}
+
+.hero-copy {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.hero-copy p,
+.winner-summary,
+.panel-heading p,
+.matrix-caption,
+.field-block span,
+.criterion-editor span,
+.ranking-score span {
+  margin: 0;
+  color: var(--muted);
+}
+
+.hero-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.hero-status span,
+.section-label {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid color-mix(in oklab, var(--accent) 22%, var(--line));
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: color-mix(in oklab, var(--paper) 80%, white);
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.control-column,
+.result-column,
+.matrix-panel {
+  display: grid;
+  gap: 1rem;
+}
+
+.panel,
+.winner-panel,
+.ranking-panel,
+.matrix-panel {
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--paper) 94%, white);
+  padding: 1.25rem;
+}
+
+.winner-panel {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  background:
+    linear-gradient(135deg, color-mix(in oklab, var(--accent-soft) 65%, white), transparent 55%),
+    color-mix(in oklab, var(--paper) 94%, white);
+}
+
+.winner-head,
+.panel-heading,
+.action-row,
+.criterion-heading,
+.ranking-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.winner-kicker {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.winner-score {
+  text-align: right;
+}
+
+.winner-score strong {
+  display: block;
+  font-size: 2.1rem;
+  line-height: 1;
+}
+
+.winner-score span,
+.contribution-pill span,
+.criterion-heading strong,
+.ranking-position {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.winner-panel h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 0.98;
+  max-width: 10ch;
+}
+
+.contribution-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.contribution-pill {
+  min-width: 9rem;
+  padding: 0.8rem 0.95rem;
+  border-top: 2px solid var(--accent);
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.contribution-pill strong {
+  display: block;
+  margin-top: 0.35rem;
+}
+
+.field-block,
+.line-editor label,
+.criterion-editor label {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.title-input {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.text-input {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.72);
+  padding: 0.85rem 0.95rem;
+  color: var(--ink);
+}
+
+.text-input:focus-visible,
+.primary-button:focus-visible,
+.secondary-button:focus-visible,
+.ghost-button:focus-visible,
+.icon-button:focus-visible,
+.score-chip:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--accent) 85%, white);
+  outline-offset: 2px;
+}
+
+.stack-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.line-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.criterion-editor {
+  display: grid;
+  gap: 0.8rem;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px dashed var(--line);
+}
+
+.criterion-editor:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.weight-row {
+  align-items: center;
+}
+
+.weight-row input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.primary-button,
+.secondary-button,
+.ghost-button,
+.icon-button,
+.score-chip {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.primary-button,
+.secondary-button,
+.ghost-button {
+  padding: 0.75rem 1rem;
+}
+
+.primary-button {
+  background: var(--accent);
+  color: oklch(97% 0.014 80);
+  border-color: color-mix(in oklab, var(--accent) 80%, black);
+}
+
+.secondary-button {
+  background: color-mix(in oklab, var(--paper-strong) 76%, white);
+}
+
+.ghost-button,
+.icon-button {
+  background: transparent;
+}
+
+.icon-button {
+  width: 2.7rem;
+  height: 2.7rem;
+}
+
+.action-row {
+  flex-wrap: wrap;
+}
+
+.ranking-list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.ranking-item {
+  align-items: center;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.ranking-item-active {
+  border-color: color-mix(in oklab, var(--accent) 46%, var(--line));
+  background: color-mix(in oklab, var(--accent-soft) 55%, white);
+}
+
+.ranking-position {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.ranking-item h3 {
+  font-size: 1.25rem;
+}
+
+.ranking-score {
+  text-align: right;
+}
+
+.ranking-score strong {
+  display: block;
+  font-size: 1.4rem;
+}
+
+.matrix-panel {
+  margin-top: 1.5rem;
+}
+
+.matrix-scroll {
+  overflow-x: auto;
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+.matrix-table th,
+.matrix-table td {
+  padding: 1rem 0.85rem;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.matrix-table thead th {
+  border-top: 0;
+  text-align: left;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.criterion-heading {
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.score-rail {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.score-chip {
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+}
+
+.score-chip-active {
+  border-color: color-mix(in oklab, var(--accent) 52%, var(--line));
+  background: color-mix(in oklab, var(--accent-soft) 56%, white);
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.panel-heading.compact {
+  margin-bottom: 0.75rem;
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: fadeUp 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .primary-button,
+  .secondary-button,
+  .ghost-button,
+  .icon-button,
+  .score-chip {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (hover: hover) {
+  .primary-button:hover,
+  .secondary-button:hover,
+  .ghost-button:hover,
+  .icon-button:hover,
+  .score-chip:hover {
+    transform: translateY(-1px);
+    border-color: color-mix(in oklab, var(--accent) 28%, var(--line));
+  }
+}
+
+@media (max-width: 940px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 1.4rem;
+  }
+
+  .hero h1 {
+    max-width: 14ch;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    width: min(100vw - 1rem, 100%);
+    padding-bottom: 2rem;
+  }
+
+  .hero,
+  .panel,
+  .winner-panel,
+  .ranking-panel,
+  .matrix-panel {
+    padding: 1rem;
+  }
+
+  .hero-status,
+  .action-row,
+  .contribution-grid {
+    display: grid;
+  }
+
+  .winner-head,
+  .panel-heading,
+  .line-editor,
+  .ranking-item {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .winner-score,
+  .ranking-score {
+    text-align: left;
+  }
+
+  .score-rail {
+    flex-wrap: wrap;
+  }
+}
